@@ -12,7 +12,7 @@ function Education() {
   return (
     <Section id="education" title="Освіта">
       <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Національний університет «Львівська політехніка»</h3>
-      <p className="text-sm text-slate-500 dark:text-slate-400">Бакалавр, спеціальність 125 «Кібербезпека», група КБ-22з · 2022 – 2026</p>
+      <p className="text-sm text-slate-500 dark:text-slate-400">Бакалавр, спеціальність 125 «Кібербезпека», група КБ-22з · 2 курс</p>
       <p className="mt-3 font-medium text-slate-700 dark:text-slate-300">Ключові дисципліни:</p>
       <ol className="mt-2 grid gap-2 sm:grid-cols-2">
         {subjects.map((s, i) => (
