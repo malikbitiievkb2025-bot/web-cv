@@ -1,6 +1,5 @@
-// Адреса обробника форми Formspree. Після реєстрації на formspree.io
-// замініть YOUR_FORM_ID на ідентифікатор своєї форми.
-export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+// Адреса обробника форми Formspree (форма «CV contact form», ID xbgonpag)
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgonpag';
 
 // Номер варіанта (порядковий номер у журналі групи)
 export const VARIANT = 1;
