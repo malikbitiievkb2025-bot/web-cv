@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Резюме Бітієва Маліка – студента спеціальності «Кібербезпека» Національного університету «Львівська політехніка»">
+    <meta name="author" content="Бітієв Малік Асланович">
+    <title>Бітієв Малік – резюме</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <!-- 3. Зовнішній CSS: основна частина правил -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- 2. Внутрішній CSS: правила лише для цієї сторінки -->
+    <style>
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+    <header class="site-header" id="top">
+        <img class="avatar" src="img/photo.svg" alt="Фото Бітієва Маліка" width="140" height="140">
+        <div class="header-text">
+            <h1>Бітієв Малік Асланович</h1>
+            <p class="subtitle">Студент спеціальності «Кібербезпека» · Junior-фахівець з інформаційної безпеки</p>
+            <!-- 1. Вбудований (inline) CSS: один раз, для одного елемента -->
+            <p style="margin-top: 8px; font-size: 0.9rem; opacity: 0.85;">Львів, Україна · відкритий до віддаленої роботи</p>
+        </div>
+        <!-- Перемикач денної / нічної теми -->
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙 Нічна тема</button>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#about">Про мене</a></li>
+                <li><a href="#experience">Досвід</a></li>
+                <li><a href="#education">Освіта</a></li>
+                <li><a href="#reviews">Відгуки</a></li>
+                <li><a href="#skills">Навички</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <div class="content">
+        <section id="about" class="card">
+            <h2>Про мене</h2>
+            <p>
+                Студент 4 курсу заочної форми навчання Національного університету
+                «Львівська політехніка» за спеціальністю <strong>125 «Кібербезпека»</strong>.
+                Цікавлюся захистом комп'ютерних мереж, безпекою вебзастосунків і баз даних.
+                Маю практичний досвід налаштування мереж Cisco, роботи з MySQL та створення
+                вебсайтів на HTML, CSS, JavaScript і PHP.
+            </p>
+            <p>
+                Шукаю позицію <em>Junior SOC Analyst</em> або <em>Junior Network Engineer</em>,
+                де зможу застосувати знання з мережевої безпеки та розвиватися в команді.
+            </p>
+        </section>
+
+        <section id="experience" class="card">
+            <h2>Досвід роботи</h2>
+            <article class="job">
+                <h3>Помічник системного адміністратора <span class="badge">мережі</span></h3>
+                <p><strong>ТОВ «НетЛайн Сервіс»</strong>, Львів · <time datetime="2024-06">червень 2024</time> – <time datetime="2025-02">лютий 2025</time></p>
+                <ul>
+                    <li>Налаштовував VLAN, маршрутизацію та ACL на обладнанні Cisco для офісу на 40 робочих місць.</li>
+                    <li>Підтримував облікові записи користувачів і резервне копіювання серверів.</li>
+                    <li>Вів журнал інцидентів і допомагав розслідувати фішингові листи.</li>
+                </ul>
+            </article>
+            <article class="job">
+                <h3>Фахівець технічної підтримки (стажування)</h3>
+                <p><strong>ПП «ДатаКом»</strong>, дистанційно · <time datetime="2023-07">липень 2023</time> – <time datetime="2023-12">грудень 2023</time></p>
+                <ul>
+                    <li>Відповідав на звернення клієнтів щодо підключення до інтернету та Wi-Fi.</li>
+                    <li>Перевіряв налаштування роутерів і змінював стандартні паролі на безпечні.</li>
+                </ul>
+            </article>
+            <article class="job">
+                <h3>Кур'єр служби доставки їжі (самозайнятий)</h3>
+                <p>Велика Британія · <time datetime="2025-03">березень 2025</time> – дотепер</p>
+                <ul>
+                    <li>Самостійно планую графік і маршрути, працюю з мобільними застосунками сервісів доставки.</li>
+                    <li>Веду облік доходів і подаю податкову декларацію як самозайнята особа.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="reviews" class="card">
+            <h2>Відгуки попередніх роботодавців</h2>
+            <p class="muted" id="reviews-status">Завантаження відгуків…</p>
+            <div class="reviews-list" id="reviews-list"></div>
+        </section>
+
+        <section id="education" class="card">
+            <h2>Освіта</h2>
+            <article class="job">
+                <h3>Національний університет «Львівська політехніка»</h3>
+                <p>Бакалавр, спеціальність 125 «Кібербезпека», група КБ-22з · 2022 – 2026</p>
+                <p>Ключові дисципліни:</p>
+                <ol>
+                    <li>Комп'ютерні мережі та їх захист</li>
+                    <li>Бази даних та знань</li>
+                    <li>Кібербезпека IoT-середовища</li>
+                    <li>Технології веб-програмування</li>
+                </ol>
+            </article>
+            <article class="job">
+                <h3>Онлайн-курси</h3>
+                <ul>
+                    <li><a href="https://prometheus.org.ua" target="_blank" rel="noopener">Prometheus</a> – «Безпека в Інтернеті під час війни: практичний курс»</li>
+                    <li>Cisco Networking Academy – Introduction to Cybersecurity</li>
+                </ul>
+            </article>
+        </section>
+
+        </div>
+
+        <aside class="sidebar">
+        <section id="skills" class="card side">
+            <h2>Навички</h2>
+            <h3>Технічні</h3>
+            <ul class="skills-list">
+                <li>Мережі: Cisco Packet Tracer, VLAN, OSPF, NAT, ACL, VPN</li>
+                <li>Бази даних: MySQL / MariaDB, SQL, нормалізація</li>
+                <li>Веб: HTML, CSS, JavaScript, PHP, React</li>
+                <li>Інструменти: Git, Wireshark, Linux, VS Code</li>
+            </ul>
+            <h3>Мови</h3>
+            <dl>
+                <dt>Українська</dt>
+                <dd>рідна</dd>
+                <dt>Англійська</dt>
+                <dd>середній рівень (B1)</dd>
+            </dl>
+        </section>
+
+        <section id="contacts" class="card side">
+            <h2>Контакти</h2>
+            <address>
+                E-mail: <a href="mailto:malik.bitiiev@example.com">malik.bitiiev@example.com</a><br>
+                Телефон: <a href="tel:+380670000000">+380 67 000 00 00</a><br>
+                GitHub: <a href="https://github.com/" target="_blank" rel="noopener">github.com/malik-bitiiev</a>
+            </address>
+            <button type="button" class="btn" id="open-contact">Написати мені</button>
+        </section>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="system-info">
+            <h3>Дані з localStorage (операційна система та браузер)</h3>
+            <dl id="storage-info"></dl>
+        </div>
+        <p>&copy; 2026 Бітієв Малік. Резюме створено в межах лабораторної роботи з дисципліни «Технології веб-програмування».</p>
+    </footer>
+    </div>
+
+    <!-- Модальне вікно з формою зворотного зв'язку (з'являється через 1 хвилину) -->
+    <div class="modal" id="contact-modal" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Закрити">&times;</button>
+            <h2 id="modal-title">Зворотний зв'язок</h2>
+            <p class="muted">Маєте пропозицію чи запитання? Залиште повідомлення – воно надійде мені на e-mail.</p>
+            <!-- Форму обробляє сервіс Formspree: замініть YOUR_FORM_ID на ідентифікатор своєї форми -->
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <label for="cf-name">Ім'я</label>
+                <input type="text" id="cf-name" name="name" placeholder="Ваше ім'я" required>
+
+                <label for="cf-email">Email</label>
+                <input type="email" id="cf-email" name="email" placeholder="name@example.com" required>
+
+                <label for="cf-phone">Номер телефону</label>
+                <input type="tel" id="cf-phone" name="phone" placeholder="+380 67 123 45 67" pattern="[+0-9 ()\-]{7,20}">
+
+                <label for="cf-message">Повідомлення</label>
+                <textarea id="cf-message" name="message" rows="5" placeholder="Ваше повідомлення" required></textarea>
+
+                <button type="submit" class="btn">Надіслати</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

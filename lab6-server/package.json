@@ -1,0 +1,16 @@
+{
+  "name": "lab6-server",
+  "version": "1.0.0",
+  "description": "Лабораторна робота № 6: Node.js + Express сервер для сайту-резюме",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Бітієв Малік",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "type": "commonjs"
+}

@@ -1,0 +1,476 @@
+/* =========================================================
+   styles.css – зовнішня таблиця стилів резюме
+   Лабораторна робота № 3, «Технології веб-програмування»
+   Структура файлу:
+     1. Змінні (кольори, відступи)
+     2. Базові стилі та скидання
+     3. Шапка і навігація
+     4. Макет сторінки (CSS Grid)
+     5. Картки та вміст секцій
+     6. Селектори атрибутів і псевдокласи
+     7. Футер
+     8. Елементи ЛР4: тема, відгуки, модальне вікно
+     9. Медіазапити (адаптивність)
+   ========================================================= */
+
+/* ---------- 1. Змінні ---------- */
+:root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-dark: #1e3a8a;
+    --accent-soft: #dbeafe;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --gap: 24px;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- 2. Базові стилі ---------- */
+/* box-sizing: border-box – ширина елемента включає padding і border */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Селектор тегу */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+    margin: 0 0 12px;
+}
+
+h2 {
+    font-size: 1.35rem;
+    color: var(--accent-dark);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+
+h3 {
+    font-size: 1.05rem;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Селектор класу: обгортка всієї сторінки */
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+/* ---------- 3. Шапка і навігація (Flexbox) ---------- */
+/* Селектор ID */
+#top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 32px;
+    margin-bottom: var(--gap);
+    border-radius: var(--radius);
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    box-shadow: var(--shadow);
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border: 4px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+}
+
+.header-text {
+    flex: 1 1 320px;
+}
+
+.header-text h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.main-nav {
+    flex-basis: 100%;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    display: block;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    color: #fff;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* ---------- 4. Макет сторінки (CSS Grid) ---------- */
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;   /* основна колонка і бічна панель */
+    gap: var(--gap);
+    align-items: start;
+}
+
+/* Колонки самі є flex-контейнерами: картки йдуть одна під одною */
+.content,
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.sidebar {
+    position: sticky;                 /* бічна панель «прилипає» під час прокручування */
+    top: 16px;
+}
+
+/* ---------- 5. Картки (блокова модель) ---------- */
+.card {
+    margin: 0;                         /* зовнішній відступ: керує сітка (gap) */
+    padding: 24px 28px;                /* внутрішній відступ */
+    border: 1px solid var(--border);   /* рамка */
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.side {
+    padding: 20px 22px;
+}
+
+.job {
+    margin: 0 0 18px;
+    padding: 0 0 0 16px;
+    border-left: 3px solid var(--accent-soft);
+}
+
+.job:last-child {
+    margin-bottom: 0;
+}
+
+.job p {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.skills-list {
+    padding-left: 18px;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    margin: 0;
+}
+
+dt {
+    font-weight: 600;
+}
+
+dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+address {
+    font-style: normal;
+    line-height: 1.9;
+}
+
+/* ---------- 6. Селектори атрибутів і псевдокласи ---------- */
+/* Зовнішні посилання (атрибут target) позначаються стрілкою */
+a[target="_blank"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+}
+
+/* Посилання на пошту та телефон (атрибут href починається з …) */
+a[href^="mailto:"],
+a[href^="tel:"] {
+    font-weight: 600;
+}
+
+/* Псевдоклас :hover – наведення курсору */
+.main-nav a:hover {
+    background: #fff;
+    color: var(--accent-dark);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.card:hover {
+    border-color: var(--accent-soft);
+}
+
+/* Псевдоклас :focus-visible – фокус з клавіатури */
+a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* Псевдоклас :nth-child – кожен парний пункт списку навичок */
+.skills-list li:nth-child(even) {
+    color: var(--accent-dark);
+}
+
+/* Псевдоклас :first-of-type – перший абзац у розділі «Про мене» */
+#about p:first-of-type {
+    font-size: 1.05rem;
+}
+
+/* ---------- 7. Футер ---------- */
+.site-footer {
+    margin-top: var(--gap);
+    padding: 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- 8. Елементи ЛР4: тема, відгуки, модальне вікно ---------- */
+/* Нічна тема: перевизначення змінних для класу dark на <body> */
+body.dark {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-dark: #93c5fd;
+    --accent-soft: #1e3a5f;
+    --border: #334155;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    transition: background 0.3s, color 0.3s;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.theme-toggle {
+    margin-left: auto;
+    align-self: flex-start;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.btn {
+    margin-top: 12px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+.reviews-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.review {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.review h3 {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+}
+
+.review-author {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+.review p:last-child {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.system-info {
+    max-width: 900px;
+    margin: 0 auto 16px;
+    padding: 16px 20px;
+    text-align: left;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.system-info h3 {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.system-info dd {
+    word-break: break-all;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 100;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: none;
+    background: none;
+    font-size: 1.8rem;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#contact-form label {
+    margin: 10px 0 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#contact-form input,
+#contact-form textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Поле, заповнене з помилкою (псевдоклас :user-invalid) */
+#contact-form input:user-invalid {
+    border-color: #ef4444;
+}
+
+/* Повідомлення сервера під формою (ЛР6) */
+.form-status {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+}
+
+.form-status.success {
+    color: #16a34a;
+}
+
+.form-status.error {
+    color: #dc2626;
+}
+
+/* ---------- 9. Медіазапити ---------- */
+/* На вузькому екрані сітка перебудовується в одну колонку */
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;   /* одна колонка */
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    #top {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 18px;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .theme-toggle {
+        margin: 0 auto;
+    }
+}
