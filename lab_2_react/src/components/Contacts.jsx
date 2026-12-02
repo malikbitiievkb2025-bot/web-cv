@@ -11,8 +11,8 @@ function Contacts() {
         <a href="tel:+380670000000" className="block font-semibold text-brand-600 hover:underline dark:text-sky-400">
           ☎ +380 67 000 00 00
         </a>
-        <a href="https://github.com/" className="block text-brand-600 hover:underline dark:text-sky-400">
-          ⌘ github.com/malik-bitiiev
+        <a href="https://github.com/malikbitiievkb2025-bot/web-cv" className="block text-brand-600 hover:underline dark:text-sky-400">
+          ⌘ github.com/malikbitiievkb2025-bot
         </a>
       </address>
     </Section>
